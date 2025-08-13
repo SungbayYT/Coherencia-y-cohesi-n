@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coherencia y Cohesión Textual</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.7;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #7f8c8d;
+        }
+
+        .content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section h2 {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            border-left: 5px solid #667eea;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .section h3 {
+            font-size: 1.8em;
+            color: #34495e;
+            margin: 30px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+
+        .section h4 {
+            font-size: 1.4em;
+            color: #2980b9;
+            margin: 25px 0 15px 0;
+        }
+
+        .section p {
+            font-size: 1.1em;
+            margin-bottom: 18px;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .definition-box {
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            font-style: italic;
+            font-size: 1.15em;
+        }
+
+        .example-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+            position: relative;
+        }
+
+        .example-box::before {
+            content: "📝 Ejemplo";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #667eea;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .important-box {
+            background: linear-gradient(135deg, #ffeaa7, #fdcb6e);
+            border-left: 4px solid #e17055;
+            padding: 25px;
+            margin: 25px 0;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .important-box::before {
+            content: "⚠️ Importante";
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: #e17055;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            font-weight: bold;
+        }
+
+        .list {
+            padding-left: 25px;
+            margin: 20px 0;
+        }
+
+        .list li {
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 18px;
+            font-size: 1.2em;
+            text-align: left;
+        }
+
+        .comparison-table td {
+            padding: 18px;
+            border-bottom: 1px solid #ecf0f1;
+            font-size: 1.1em;
+            line-height: 1.5;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .quiz-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease 0.4s both;
+        }
+
+        .quiz-section h2 {
+            color: #e74c3c;
+            font-size: 2.5em;
+            margin-bottom: 35px;
+            text-align: center;
+            border-left: none;
+            padding-left: 0;
+        }
+
+        .question {
+            background: linear-gradient(135deg, #fff5f5, #fef2f2);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 25px 0;
+            border-left: 5px solid #e74c3c;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #fecaca;
+        }
+
+        .question:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(231, 76, 60, 0.15);
+        }
+
+        .question h3 {
+            color: #e74c3c;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #fecaca;
+            font-size: 1.4em;
+            padding-bottom: 10px;
+        }
+
+        .question p {
+            font-size: 1.15em;
+            line-height: 1.7;
+            color: #2c3e50;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8e6cf 0%, #dcedc8 100%);
+            padding: 3px 8px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .icon {
+            font-size: 1.5em;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin: 25px 0;
+        }
+
+        .column-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 4px solid #3498db;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header, .content, .quiz-section {
+                padding: 25px;
+            }
+            
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .section h2 {
+                font-size: 2em;
+            }
+            
+            .two-column {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Coherencia y Cohesión Textual</h1>
+            <p>Una guía completa sobre los pilares fundamentales de la escritura efectiva</p>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2><span class="icon">🎯</span>Introducción</h2>
+                <p>La comunicación escrita efectiva depende de múltiples factores, pero dos de los más importantes son la <span class="highlight">coherencia</span> y la <span class="highlight">cohesión</span>. Estos conceptos, fundamentales en la lingüística textual, determinan si un texto logra transmitir su mensaje de manera clara, comprensible y convincente.</p>
+                
+                <p>Un texto puede ser gramaticalmente correcto, pero si carece de coherencia y cohesión, el lector experimentará dificultades para seguir las ideas, comprender el mensaje principal o mantener el interés. Por el contrario, cuando estos elementos están presentes, la lectura fluye naturalmente y la comprensión se facilita enormemente.</p>
+
+                <p>En esta presentación exploraremos en profundidad ambos conceptos, sus diferencias, mecanismos, aplicaciones prácticas y estrategias para mejorar nuestros textos escritos, desde ensayos académicos hasta comunicaciones profesionales.</p>
+
+                <div class="important-box">
+                    <p><strong>Dato clave:</strong> Según estudios en psicolingüística, los lectores pueden procesar hasta un 40% más rápido textos que presentan alta coherencia y cohesión, comparado con textos que carecen de estas propiedades.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">🧠</span>¿Qué es la Coherencia?</h2>
+                <div class="definition-box">
+                    <p><strong>La coherencia</strong> es la propiedad textual que se refiere a la unidad temática, lógica y semántica de un texto. Un texto coherente presenta ideas que se relacionan entre sí de manera lógica, mantiene un tema central claro y proporciona la información necesaria para que el lector pueda construir una representación mental unificada del contenido.</p>
+                </div>
+
+                <p>La coherencia no se limita a la ausencia de contradicciones; implica una construcción activa de significado donde cada elemento contribuye al propósito comunicativo general. Es un fenómeno que opera tanto a nivel local (entre oraciones consecutivas) como global (en todo el texto).</p>
+
+                <h3>Características Esenciales de la Coherencia</h3>
+                <ul class="list">
+                    <li><strong>Unidad temática:</strong> Todo el contenido gira en torno a un tema o propósito central claramente identificable</li>
+                    <li><strong>Progresión lógica:</strong> Las ideas se desarrollan siguiendo un orden que el lector puede seguir y anticipar</li>
+                    <li><strong>Relevancia informativa:</strong> Toda la información presentada es pertinente y contribuye al objetivo del texto</li>
+                    <li><strong>No contradicción:</strong> Las ideas expuestas son consistentes entre sí y no se contradicen</li>
+                    <li><strong>Completitud informativa:</strong> Se proporciona la información suficiente para la comprensión, sin excesos ni deficiencias</li>
+                    <li><strong>Adecuación contextual:</strong> El contenido es apropiado para la situación comunicativa y la audiencia</li>
+                </ul>
+
+                <div class="example-box">
+                    <h4>Ejemplo de Texto Coherente:</h4>
+                    <p><strong>"El cambio climático representa uno de los mayores desafíos ambientales de nuestro tiempo. Las temperaturas globales han aumentado aproximadamente 1.1°C desde la era preindustrial, principalmente debido a las emisiones de gases de efecto invernadero producidas por actividades humanas. Este calentamiento global genera consecuencias en cadena: el derretimiento acelerado de los glaciares contribuye al aumento del nivel del mar, mientras que los patrones climáticos alterados provocan fenómenos meteorológicos extremos más frecuentes e intensos. Ante esta realidad, la comunidad internacional ha reconocido la urgencia de implementar medidas drásticas para reducir las emisiones y limitar el calentamiento a 1.5°C, como establece el Acuerdo de París."</strong></p>
+                    <p><em>Este párrafo es coherente porque mantiene un tema central (cambio climático), presenta información en orden lógico (causas → efectos → soluciones) y toda la información es relevante y consistente.</em></p>
+                </div>
+
+                <h3>Tipos de Coherencia</h3>
+                
+                <div class="two-column">
+                    <div class="column-box">
+                        <h4>Coherencia Global</h4>
+                        <p>Se refiere a la unidad temática y estructural del texto completo. Incluye:</p>
+                        <ul>
+                            <li>Tema central unificador</li>
+                            <li>Macroestructura textual</li>
+                            <li>Propósito comunicativo claro</li>
+                            <li>Consistencia en el registro y tono</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h4>Coherencia Local</h4>
+                        <p>Se refiere a las relaciones lógicas entre elementos consecutivos. Incluye:</p>
+                        <ul>
+                            <li>Conexiones entre oraciones</li>
+                            <li>Progresión temática</li>
+                            <li>Relaciones causa-efecto</li>
+                            <li>Secuencias temporales</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <h4>Coherencia Lineal vs. No Lineal</h4>
+                <p><strong>Coherencia lineal:</strong> Se establece mediante una progresión ordenada y secuencial de la información, donde cada elemento se construye sobre el anterior. Es típica de textos narrativos, instructivos y argumentativos tradicionales.</p>
+                
+                <p><strong>Coherencia no lineal:</strong> Se basa en conexiones temáticas y asociativas que no siguen necesariamente un orden cronológico o lógico estricto. Es común en textos literarios, ensayos reflexivos y algunos tipos de escritura creativa.</p>
+
+                <div class="example-box">
+                    <h4>Ejemplo de Incoherencia:</h4>
+                    <p><strong>"Los estudiantes universitarios enfrentan muchos desafíos académicos. El café es una bebida popular en todo el mundo. La educación superior requiere dedicación y esfuerzo constante. Los gatos son mascotas independientes. Por tanto, es importante desarrollar buenos hábitos de estudio."</strong></p>
+                    <p><em>Este texto carece de coherencia porque introduce información irrelevante (café, gatos) que no se relaciona con el tema principal (desafíos académicos de estudiantes universitarios).</em></p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">🔗</span>¿Qué es la Cohesión?</h2>
+                <div class="definition-box">
+                    <p><strong>La cohesión</strong> es la propiedad textual que se manifiesta a través de mecanismos lingüísticos específicos que conectan explícitamente las diferentes partes de un texto. Se refiere a las relaciones gramaticales y léxicas que enlazan palabras, frases, oraciones y párrafos, creando una red de conexiones formales que facilitan la interpretación textual.</p>
+                </div>
+
+                <p>A diferencia de la coherencia, que opera principalmente en el nivel semántico (del significado), la cohesión se materializa en elementos lingüísticos concretos y observables en la superficie textual. Es la "cola" que mantiene unidas las partes del texto de manera visible y explícita.</p>
+
+                <h3>Mecanismos de Cohesión</h3>
+
+                <h4>1. Cohesión Léxica</h4>
+                <p>Se refiere a las relaciones de significado entre las palabras utilizadas en el texto. Incluye diversos mecanismos:</p>
+
+                <h4>Repetición Léxica</h4>
+                <ul class="list">
+                    <li><strong>Repetición exacta:</strong> Uso de la misma palabra en diferentes partes del texto</li>
+                    <li><strong>Repetición parcial:</strong> Uso de palabras que comparten la misma raíz (derivación)</li>
+                    <li><strong>Repetición por familia de palabras:</strong> Utilización de palabras morfológicamente relacionadas</li>
+                </ul>
+
+                <div class="example-box">
+                    <h4>Repetición Léxica:</h4>
+                    <p>"La <strong>educación</strong> es un derecho fundamental. Una <strong>educación</strong> de calidad transforma sociedades enteras. Los sistemas <strong>educativos</strong> modernos deben adaptarse a los cambios tecnológicos. Por eso, <strong>educar</strong> a las nuevas generaciones requiere enfoques innovadores."</p>
+                    <p><em>(educación → educación → educativos → educar: familia de palabras)</em></p>
+                </div>
+
+                <h4>Sustitución Léxica</h4>
+                <ul class="list">
+                    <li><strong>Sinónimos:</strong> Palabras con significado similar o equivalente</li>
+                    <li><strong>Antónimos:</strong> Palabras con significado opuesto que crean contraste</li>
+                    <li><strong>Hiperónimos:</strong> Palabras de significado más general (animal → perro)</li>
+                    <li><strong>Hipónimos:</strong> Palabras de significado más específico (rosa → flor)</li>
+                    <li><strong>Merónimos:</strong> Relación parte-todo (rueda → automóvil)</li>
+                </ul>
+
+                <div class="example-box">
+                    <h4>Sustitución Léxica:</h4>
+                    <p>"Los <strong>automóviles</strong> eléctricos están ganando popularidad. Estos <strong>vehículos</strong> ofrecen una alternativa ecológica al transporte tradicional. Los <strong>coches</strong> de combustión interna, por el contrario, generan emisiones contaminantes. Esta nueva <strong>tecnología</strong> automotriz representa el futuro de la movilidad urbana."</p>
+                    <p><em>(automóviles → vehículos → coches → tecnología: cadena de sustituciones)</em></p>
+                </div>
+
+                <h4>Campo Semántico</h4>
+                <p>Conjunto de palabras relacionadas temáticamente que pertenecen al mismo ámbito conceptual:</p>
+                
+                <div class="example-box">
+                    <h4>Campo Semántico - Medicina:</h4>
+                    <p>"El <strong>doctor</strong> examinó al <strong>paciente</strong> en el <strong>hospital</strong>. Después de revisar los <strong>síntomas</strong>, prescribió un <strong>tratamiento</strong> específico. La <strong>enfermera</strong> administró la <strong>medicina</strong> según las indicaciones del <strong>médico</strong>. El <strong>diagnóstico</strong> fue positivo y la <strong>recuperación</strong> fue completa."</p>
+                    <p><em>Todas las palabras resaltadas pertenecen al campo semántico de la medicina.</em></p>
+                </div>
+
+                <h4>2. Cohesión Gramatical</h4>
+                <p>Se refiere a las relaciones gramaticales que conectan elementos textuales:</p>
+
+                <h4>Referencias (Anáfora y Catáfora)</h4>
+                <ul class="list">
+                    <li><strong>Anáfora:</strong> Referencias hacia elementos mencionados anteriormente</li>
+                    <li><strong>Catáfora:</strong> Referencias hacia elementos que aparecerán posteriormente</li>
+                    <li><strong>Referencias exofóricas:</strong> Referencias al contexto situacional</li>
+                </ul>
+
+                <div class="example-box">
+                    <h4>Referencias Anafóricas:</h4>
+                    <p>"<strong>María García</strong> es una reconocida científica. <strong>Ella</strong> ha dedicado <strong>su</strong> vida a la investigación del cáncer. <strong>Sus</strong> descubrimientos han revolucionado <strong>este</strong> campo médico. <strong>La doctora García</strong> recibió el Premio Nobel por <strong>dichos</strong> logros."</p>
+                    <p><em>Todas las palabras resaltadas se refieren anafóricamente a "María García".</em></p>
+                </div>
+
+                <div class="example-box">
+                    <h4>Referencias Catafóricas:</h4>
+                    <p>"<strong>Esto</strong> es lo que necesitas saber sobre el cambio climático: <strong>las</strong> temperaturas globales están aumentando, <strong>los</strong> glaciares se están derritiendo y <strong>los</strong> patrones meteorológicos se están volviendo impredecibles."</p>
+                    <p><em>"Esto" y los artículos se refieren catafóricamente a la información que sigue.</em></p>
+                </div>
+
+                <h4>Elipsis</h4>
+                <p>Omisión de elementos que pueden recuperarse del contexto:</p>
+
+                <div class="example-box">
+                    <h4>Elipsis:</h4>
+                    <p>"Juan estudia medicina y María, <strong>[estudia]</strong> ingeniería."</p>
+                    <p>"¿Has terminado tu ensayo? Sí, <strong>[he terminado mi ensayo]</strong> anoche."</p>
+                    <p><em>Los elementos entre corchetes están elididos pero se entienden por el contexto.</em></p>
+                </div>
+
+                <h4>Sustitución Pronominal</h4>
+                <ul class="list">
+                    <li><strong>Pronombres personales:</strong> yo, tú, él, ella, nosotros, etc.</li>
+                    <li><strong>Pronombres demostrativos:</strong> este, esa, aquello, etc.</li>
+                    <li><strong>Pronombres relativos:</strong> que, quien, cual, cuyo, etc.</li>
+                    <li><strong>Pronombres indefinidos:</strong> algo, alguien, cualquiera, etc.</li>
+                </ul>
+
+                <h4>3. Conectores Textuales</h4>
+                <p>Elementos lingüísticos que explicitan las relaciones lógicas entre ideas:</p>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Tipo de Relación</th>
+                        <th>Conectores</th>
+                        <th>Función</th>
+                        <th>Ejemplos de Uso</th>
+                    </tr>
+                    <tr>
+                        <td>Adición</td>
+                        <td>además, también, asimismo, igualmente, por añadidura</td>
+                        <td>Agregar información complementaria</td>
+                        <td>Estudia medicina. <em>Además</em>, trabaja en el hospital.</td>
+                    </tr>
+                    <tr>
+                        <td>Contraste</td>
+                        <td>pero, sin embargo, no obstante, aunque, a pesar de</td>
+                        <td>Mostrar oposición u obstáculos</td>
+                        <td>Estudió mucho. <em>Sin embargo</em>, no aprobó el examen.</td>
+                    </tr>
+                    <tr>
+                        <td>Causa</td>
+                        <td>porque, puesto que, ya que, debido a que, dado que</td>
+                        <td>Expresar razones o motivos</td>
+                        <td>No salió <em>porque</em> estaba lloviendo.</td>
+                    </tr>
+                    <tr>
+                        <td>Consecuencia</td>
+                        <td>por tanto, así que, en consecuencia, de modo que</td>
+                        <td>Mostrar resultados o efectos</td>
+                        <td>Llovió mucho. <em>Por tanto</em>, se canceló el evento.</td>
+                    </tr>
+                    <tr>
+                        <td>Temporal</td>
+                        <td>después, luego, antes, mientras, durante, posteriormente</td>
+                        <td>Ordenar eventos en el tiempo</td>
+                        <td>Primero estudió. <em>Después</em>, realizó el examen.</td>
+                    </tr>
+                    <tr>
+                        <td>Ejemplificación</td>
+                        <td>por ejemplo, como, tal como, verbigracia, a saber</td>
+                        <td>Proporcionar ejemplos específicos</td>
+                        <td>Hay frutas tropicales, <em>por ejemplo</em>, el mango.</td>
+                    </tr>
+                    <tr>
+                        <td>Énfasis</td>
+                        <td>sobre todo, especialmente, particularmente, en especial</td>
+                        <td>Destacar elementos importantes</td>
+                        <td>Le gustan los deportes, <em>especialmente</em> el fútbol.</td>
+                    </tr>
+                    <tr>
+                        <td>Resumen</td>
+                        <td>en resumen, en síntesis, en conclusión, para concluir</td>
+                        <td>Sintetizar información previa</td>
+                        <td><em>En resumen</em>, la propuesta fue exitosa.</td>
+                    </tr>
+                </table>
+
+                <div class="important-box">
+                    <p><strong>Cuidado con el abuso de conectores:</strong> Aunque los conectores son esenciales para la cohesión, su uso excesivo puede hacer que el texto suene artificial y repetitivo. La clave está en la variedad y la precisión en su selección.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">⚖️</span>Diferencias Fundamentales entre Coherencia y Cohesión</h2>
+                <p>Aunque coherencia y cohesión trabajan juntas para crear textos efectivos, son conceptos distintos que operan en diferentes niveles del texto:</p>
+
+                <table class="comparison-table">
+                    <tr>
+                        <th>Aspecto</th>
+                        <th>Coherencia</th>
+                        <th>Cohesión</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Definición</strong></td>
+                        <td>Unidad semántica, temática y lógica del texto</td>
+                        <td>Conexiones formales explícitas entre elementos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Nivel de operación</strong></td>
+                        <td>Semántico-pragmático (significado)</td>
+                        <td>Formal-estructural (superficie textual)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Percepción</strong></td>
+                        <td>Mental, cognitiva, interpretativa</td>
+                        <td>Lingüística, observable, explícita</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Herramientas</strong></td>
+                        <td>Organización lógica, estructura argumentativa</td>
+                        <td>Conectores, pronombres, repeticiones, sinónimos</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Evaluación</strong></td>
+                        <td>¿El texto tiene sentido global?</td>
+                        <td>¿Están bien conectadas las partes?</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Dependencia cultural</strong></td>
+                        <td>Varía según contexto cultural y conocimientos</td>
+                        <td>Más universal, basada en estructuras lingüísticas</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Relación texto-lector</strong></td>
+                        <td>Requiere interpretación activa del lector</td>
+                        <td>Guía explícitamente la interpretación</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Manifestación</strong></td>
+                        <td>A través del contenido y organización</td>
+                        <td>A través de marcas lingüísticas específicas</td>
+                    </tr>
+                </table>
+
+                <div class="example-box">
+                    <h4>Texto con Cohesión pero sin Coherencia:</h4>
+                    <p><strong>"Los perros son animales muy leales. Sin embargo, el café es una bebida estimulante que muchas personas consumen diariamente. Además, estos mamíferos necesitan ejercicio regular. Por otra parte, la cafeína puede causar insomnio si se consume en exceso. En consecuencia, es importante cuidar bien a nuestras mascotas."</strong></p>
+                    <p><em>Este texto tiene conectores (cohesión) pero mezcla temas inconexos (perros y café), por lo que carece de coherencia.</em></p>
+                </div>
+
+                <div class="example-box">
+                    <h4>Texto con Coherencia pero poca Cohesión:</h4>
+                    <p><strong>"El ejercicio físico mejora la salud cardiovascular. Caminar, correr, nadar son actividades beneficiosas. Los músculos se fortalecen. La resistencia aumenta. El estrés disminuye. La calidad de vida mejora notablemente."</strong></p>
+                    <p><em>Este texto mantiene el tema (ejercicio y salud) pero carece de conectores que faciliten la fluidez.</em></p>
+                </div>
+
+                <div class="example-box">
+                    <h4>Texto con Coherencia y Cohesión:</h4>
+                    <p><strong>"El ejercicio físico regular proporciona múltiples beneficios para la salud. En primer lugar, mejora significativamente la función cardiovascular, fortaleciendo el corazón y optimizando la circulación sanguínea. Además, estas actividades físicas contribuyen al fortalecimiento muscular y al aumento de la resistencia general. Por otra parte, la práctica deportiva también actúa como un efectivo reductor del estrés, liberando endorfinas que mejoran el estado de ánimo. En consecuencia, la incorporación de ejercicio regular en nuestro estilo de vida resulta en una mejora sustancial de nuestra calidad de vida general."</strong></p>
+                    <p><em>Este texto mantiene unidad temática (coherencia) y utiliza conectores apropiados para enlazar las ideas (cohesión).</em></p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">💡</span>Importancia en la Comunicación Escrita</h2>
+                <p>La coherencia y cohesión no son meramente conceptos teóricos; son herramientas prácticas que determinan el éxito comunicativo en diversos contextos:</p>
+
+                <h3>Beneficios de la Coherencia y Cohesión</h3>
+                <ul class="list">
+                    <li><strong>Facilitan la comprensión lectora:</strong> El lector puede seguir fácilmente el desarrollo de las ideas sin perderse o confundirse</li>
+                    <li><strong>Mejoran la eficiencia comunicativa:</strong> El mensaje se transmite de manera más directa y efectiva, reduciendo ambigüedades</li>
+                    <li><strong>Crean credibilidad profesional:</strong> Los textos bien estructurados proyectan competencia y seriedad del autor</li>
+                    <li><strong>Ahorran tiempo de procesamiento:</strong> Los lectores invierten menos energía cognitiva en descifrar el texto</li>
+                    <li><strong>Generan confianza y autoridad:</strong> Un discurso coherente y cohesivo inspira confianza en la expertise del emisor</li>
+                    <li><strong>Facilitan la memorización:</strong> La información organizada lógicamente se recuerda mejor</li>
+                    <li><strong>Mejoran la persuasión:</strong> Los argumentos bien articulados son más convincentes</li>
+                </ul>
+
+                <h3>Contextos de Aplicación</h3>
+                
+                <div class="two-column">
+                    <div class="column-box">
+                        <h4>Contexto Académico</h4>
+                        <ul>
+                            <li>Ensayos y trabajos de investigación</li>
+                            <li>Tesis y disertaciones</li>
+                            <li>Artículos científicos</li>
+                            <li>Presentaciones académicas</li>
+                            <li>Exámenes escritos</li>
+                        </ul>
+                    </div>
+                    <div class="column-box">
+                        <h4>Contexto Profesional</h4>
+                        <ul>
+                            <li>Informes ejecutivos</li>
+                            <li>Propuestas comerciales</li>
+                            <li>Comunicaciones corporativas</li>
+                            <li>Documentación técnica</li>
+                            <li>Correspondencia empresarial</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="important-box">
+                    <p><strong>Impacto económico:</strong> Según estudios empresariales, la comunicación escrita deficiente (que incluye falta de coherencia y cohesión) puede costar a las empresas hasta un 37% en pérdida de productividad y malentendidos que requieren aclaraciones adicionales.</p>
+                </div>
+
+                <h3>Consecuencias de la Ausencia de Coherencia y Cohesión</h3>
+                <ul class="list">
+                    <li><strong>Malentendidos frecuentes:</strong> Los receptores interpretan incorrectamente el mensaje</li>
+                    <li><strong>Pérdida de interés del lector:</strong> Textos confusos generan abandono de la lectura</li>
+                    <li><strong>Reducción de credibilidad:</strong> El autor pierde autoridad y confiabilidad</li>
+                    <li><strong>Ineficiencia comunicativa:</strong> Se requieren aclaraciones y explicaciones adicionales</li>
+                    <li><strong>Impacto negativo en evaluaciones:</strong> Calificaciones más bajas en contextos académicos</li>
+                    <li><strong>Consecuencias profesionales:</strong> Oportunidades perdidas por comunicación deficiente</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">🛠️</span>Estrategias Avanzadas para Mejorar Coherencia y Cohesión</h2>
+                
+                <h3>Estrategias para Mejorar la Coherencia</h3>
+                
+                <h4>1. Planificación Previa</h4>
+                <ul class="list">
+                    <li><strong>Definir el propósito comunicativo:</strong> ¿Qué quiero lograr con este texto?</li>
+                    <li><strong>Identificar la audiencia objetivo:</strong> ¿Quién va a leer mi texto y qué conocimientos previos tiene?</li>
+                    <li><strong>Crear un esquema o mapa conceptual:</strong> Organizar las ideas principales y secundarias</li>
+                    <li><strong>Establecer la tesis o idea central:</strong> Formular claramente el mensaje principal</li>
+                </ul>
+
+                <h4>2. Organización Estructural</h4>
+                <ul class="list">
+                    <li><strong>Estructura de introducción-desarrollo-conclusión:</strong> Mantener una arquitectura textual clara</li>
+                    <li><strong>Párrafos temáticos:</strong> Un párrafo = una idea principal</li>
+                    <li><strong>Progresión lógica:</strong> Organizar desde lo general a lo específico o viceversa</li>
+                    <li><strong>Jerarquización de información:</strong> Ideas principales vs. secundarias claramente diferenciadas</li>
+                </ul>
+
+                <h4>3. Control de Contenido</h4>
+                <ul class="list">
+                    <li><strong>Eliminar información irrelevante:</strong> Todo debe contribuir al propósito comunicativo</li>
+                    <li><strong>Verificar consistencia:</strong> Evitar contradicciones internas</li>
+                    <li><strong>Mantener el registro:</strong> Uniformidad en el tono y estilo</li>
+                    <li><strong>Balancear la información:</strong> Ni muy poca ni excesiva para cada punto</li>
+                </ul>
+
+                <div class="example-box">
+                    <h4>Técnica del "Hilo Conductor":</h4>
+                    <p>Después de escribir cada párrafo, pregúntate: "¿Cómo se relaciona esto específicamente con mi idea central?" Si no puedes establecer esa conexión claramente, el párrafo probablemente debe revisarse o eliminarse.</p>
+                </div>
+
+                <h3>Estrategias para Mejorar la Cohesión</h3>
+
+                <h4>1. Uso Estratégico de Conectores</h4>
+                <ul class="list">
+                    <li><strong>Variedad en los conectores:</strong> Evitar la repetición excesiva de los mismos conectores</li>
+                    <li><strong>Precisión en la selección:</strong> Cada conector debe expresar exactamente la relación lógica deseada</li>
+                    <li><strong>Posicionamiento estratégico:</strong> Al inicio, en medio o al final de la oración según el efecto deseado</li>
+                    <li><strong>Conectores implícitos:</strong> A veces la conexión se entiende sin necesidad de conectores explícitos</li>
+                </ul>
+
+                <h4>2. Optimización de Referencias</h4>
+                <ul class="list">
+                    <li><strong>Claridad referencial:</strong> Asegurar que siempre esté claro a qué se refiere cada pronombre</li>
+                    <li><strong>Variedad en las referencias:</strong> Alternar entre pronombres, sinónimos y repeticiones</li>
+                    <li><strong>Evitar ambigüedades:</strong> Cuando hay varios referentes posibles, preferir la repetición</li>
+                    <li><strong>Referencias a distancia:</strong> Repetir el referente cuando ha pasado mucho texto</li>
+                </ul>
+
+                <h4>3. Gestión Léxica</h4>
+                <ul class="list">
+                    <li><strong>Campos semánticos consistentes:</strong> Mantener vocabulario relacionado temáticamente</li>
+                    <li><strong>Gradación en sinónimos:</strong> Usar sinónimos que mantengan matices apropiados</li>
+                    <li><strong>Repetición estratégica:</strong> Repetir palabras clave para reforzar conceptos centrales</li>
+                    <li><strong>Terminología especializada:</strong> Consistencia en el uso de términos técnicos</li>
+                </ul>
+
+                <div class="example-box">
+                    <h4>Técnica de la "Cadena Léxica":</h4>
+                    <p>Identifica las palabras clave de tu texto y crea "cadenas" de términos relacionados que puedas usar alternativamente. Por ejemplo, para "educación": enseñanza → aprendizaje → formación → instrucción → pedagogía → didáctica.</p>
+                </div>
+
+                <h4>4. Técnicas de Transición</h4>
+                <ul class="list">
+                    <li><strong>Frases puente:</strong> Oraciones que conectan un párrafo con el siguiente</li>
+                    <li><strong>Preguntas retóricas:</strong> Para introducir nuevos temas o perspectivas</li>
+                    <li><strong>Resúmenes parciales:</strong> Sintetizar antes de avanzar a nueva información</li>
+                    <li><strong>Anticipación temática:</strong> Mencionar brevemente lo que se desarrollará después</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">🎯</span>Ejercicios Prácticos y Técnicas de Autoevaluación</h2>
+                
+                <h3>Lista de Verificación para Coherencia</h3>
+                <ul class="list">
+                    <li>☑️ ¿Puedo identificar claramente el tema central de mi texto?</li>
+                    <li>☑️ ¿Cada párrafo contribuye directamente a este tema central?</li>
+                    <li>☑️ ¿La información está organizada en un orden lógico?</li>
+                    <li>☑️ ¿Hay contradicciones en mi argumentación?</li>
+                    <li>☑️ ¿He proporcionado suficiente información para que el lector comprenda mi mensaje?</li>
+                    <li>☑️ ¿He eliminado información irrelevante o tangencial?</li>
+                    <li>☑️ ¿Mi conclusión se relaciona claramente con mi introducción?</li>
+                </ul>
+
+                <h3>Lista de Verificación para Cohesión</h3>
+                <ul class="list">
+                    <li>☑️ ¿He usado una variedad apropiada de conectores?</li>
+                    <li>☑️ ¿Están claras todas las referencias pronominales?</li>
+                    <li>☑️ ¿He evitado repeticiones excesivas usando sinónimos apropiados?</li>
+                    <li>☑️ ¿Las transiciones entre párrafos son suaves y lógicas?</li>
+                    <li>☑️ ¿He mantenido consistencia en el vocabulario técnico?</li>
+                    <li>☑️ ¿Los tiempos verbales son consistentes a lo largo del texto?</li>
+                    <li>☑️ ¿He utilizado elementos del mismo campo semántico?</li>
+                </ul>
+
+                <div class="important-box">
+                    <p><strong>Técnica del "Lector Externo":</strong> Después de escribir, deja reposar tu texto unas horas y léelo como si fueras otra persona. Esta técnica te ayuda a identificar saltos lógicos y problemas de cohesión que no notaste durante la escritura.</p>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2><span class="icon">📊</span>Casos de Estudio: Análisis de Textos Reales</h2>
+                
+                <h3>Caso 1: Texto Periodístico</h3>
+                <div class="example-box">
+                    <h4>Análisis de Coherencia y Cohesión en Noticia:</h4>
+                    <p><strong>"La inteligencia artificial está revolucionando el sector salud. Esta tecnología permite diagnósticos más precisos y tratamientos personalizados. Además, los algoritmos pueden analizar grandes cantidades de datos médicos en tiempo récord. Sin embargo, también surgen preocupaciones éticas sobre la privacidad de los pacientes. Por tanto, es necesario establecer regulaciones que equilibren la innovación con la protección de datos personales."</strong></p>
+                    
+                    <h5>Elementos de Coherencia:</h5>
+                    <ul>
+                        <li>Tema central: IA en salud</li>
+                        <li>Progresión lógica: beneficios → preocupaciones → soluciones</li>
+                        <li>Información relevante y completa</li>
+                    </ul>
+                    
+                    <h5>Elementos de Cohesión:</h5>
+                    <ul>
+                        <li>Referencias: "Esta tecnología" → IA</li>
+                        <li>Conectores: "Además", "Sin embargo", "Por tanto"</li>
+                        <li>Campo semántico: tecnología, algoritmos, datos, diagnósticos</li>
+                    </ul>
+                </div>
+
+                <h3>Caso 2: Texto Académico</h3>
+                <div class="example-box">
+                    <h4>Análisis de Párrafo de Ensayo Científico:</h4>
+                    <p><strong>"Los microplásticos representan una amenaza emergente para los ecosistemas marinos. Estas partículas, menores a 5 mm de diámetro, provienen principalmente de la degradación de productos plásticos más grandes. Asimismo, se originan directamente de cosméticos y productos de limpieza que contienen microesferas. Una vez en el océano, los microplásticos son ingeridos por organismos marinos, desde plancton hasta mamíferos. Esta ingesta puede causar obstrucciones intestinales, falsa sensación de saciedad y transferencia de contaminantes tóxicos. En consecuencia, se requiere una acción urgente para reducir la contaminación por microplásticos."</strong></p>
+                    
+                    <h5>Fortalezas identificadas:</h5>
+                    <ul>
+                        <li><strong>Coherencia:</strong> Desarrollo lógico del problema (qué son → origen → efectos → solución)</li>
+                        <li><strong>Cohesión:</strong> Uso efectivo de conectores y referencias claras</li>
+                        <li><strong>Progresión temática:</strong> Cada oración construye sobre la anterior</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="quiz-section">
+            <h2><span class="icon">📝</span>Evaluación: Preguntas sobre Coherencia y Cohesión</h2>
+            
+            <div class="question">
+                <h3>Pregunta 1: Conceptos fundamentales</h3>
+                <p>Define con tus propias palabras qué es la coherencia textual y explica por qué es importante en la comunicación escrita. Luego, redacta un párrafo coherente de 80-100 palabras sobre el tema "los beneficios de la lectura" que demuestre unidad temática y progresión lógica.</p>
+            </div>
+
+            <div class="question">
+                <h3>Pregunta 2: Identificación de mecanismos de cohesión</h3>
+                <p>Lee atentamente el siguiente texto e identifica al menos CINCO mecanismos de cohesión diferentes, explicando qué tipo de cohesión representa cada uno:</p>
+                <p><em>"Los estudiantes universitarios enfrentan múltiples desafíos académicos. Ellos deben equilibrar sus estudios con responsabilidades laborales y personales. Además, estos jóvenes necesitan desarrollar habilidades de aprendizaje autónomo para tener éxito en la educación superior. Por otra parte, la presión académica puede generar estrés y ansiedad. Sin embargo, superar estas dificultades los prepara efectivamente para su futura vida profesional. En consecuencia, es fundamental que las instituciones educativas proporcionen apoyo integral a su comunidad estudiantil."</em></p>
+            </div>
+
+            <div class="question">
+                <h3>Pregunta 3: Análisis comparativo detallado</h3>
+                <p>Elabora una tabla comparativa que incluya al menos SEIS diferencias específicas entre coherencia y cohesión. Para cada diferencia, proporciona un ejemplo concreto que ilustre la distinción. Luego explica por qué ambos conceptos son necesarios para la efectividad textual.</p>
+            </div>
+
+            <div class="question">
+                <h3>Pregunta 4: Reescritura y mejora textual</h3>
+                <p>El siguiente párrafo tiene problemas de coherencia y cohesión. Reescríbelo completamente para que sea coherente y cohesivo, explicando después qué cambios específicos realizaste:</p>
+                <p><em>"Los gatos son mascotas independientes. El café puede causar insomnio. Las mascotas necesitan cuidado veterinario. La cafeína es un estimulante. Los felinos cazan ratones. Muchas personas beben café en la mañana. Es importante alimentar a los animales domésticos. El café se cultiva en países tropicales."</em></p>
+            </div>
+
+            <div class="question">
+                <h3>Pregunta 5: Conectores y relaciones lógicas</h3>
+                <p>Completa el siguiente texto eligiendo los conectores más apropiados de la lista proporcionada. Justifica cada elección explicando qué tipo de relación lógica expresa:</p>
+                <p><strong>Conectores disponibles:</strong> sin embargo, por tanto, además, en primer lugar, por ejemplo, en consecuencia, no obstante, asimismo</p>
+                <p><em>"El ejercicio físico regular aporta numerosos beneficios para la salud. _____, mejora significativamente la función cardiovascular y pulmonar. _____, fortalece el sistema muscular y óseo. _____, algunos estudios indican que actividades como caminar, nadar o correr pueden reducir el riesgo de enfermedades crónicas. _____, muchas personas llevan vidas sedentarias debido a las demandas laborales modernas. _____, es crucial encontrar tiempo para incorporar actividad física en nuestra rutina diaria."</em></p>
+            </div>
+
+            <div class="question">
+                <h3>Pregunta 6: Análisis de cohesión léxica</h3>
+                <p>En el siguiente párrafo, identifica y clasifica todos los tipos de cohesión léxica presentes (repetición, sinónimos, hiperónimos, hipónimos, campo semántico). Explica cómo contribuyen estos elementos a la unidad del texto:</p>
+                <p><em>"El océano Pacífico es el cuerpo de agua más extenso del planeta. Esta vasta masa marina alberga una biodiversidad extraordinaria. Miles de especies acuáticas habitan en sus profundidades, desde microscópicos organismos planctónicos hasta imponentes ballenas azules. Los peces tropicales colorean los arrecifes de coral, mientras que en las zonas abisales viven criaturas adaptadas a la oscuridad total. La fauna oceánica ha desarrollado fascinantes estrategias de supervivencia en este ambiente salino."</em></p>
+            </div>
+
+            <div class="question">
+                <h3>Pregunta 7: Evaluación de coherencia global</h3>
+                <p>Analiza la coherencia global del siguiente texto. Identifica si mantiene unidad temática, si existe progresión lógica y si toda la información es relevante. Si encuentras problemas, propón una estructura alternativa:</p>
+                <p><em>"La contaminación ambiental afecta gravemente nuestro planeta. Los ríos están contaminados por desechos industriales que alteran los ecosistemas acuáticos. Los bosques se talan indiscriminadamente para la agricultura y urbanización. El aire urbano contiene altos niveles de smog que causan problemas respiratorios. Los océanos acumulan millones de toneladas de plástico cada año. Las especies animales pierden sus hábitats naturales. Es urgente implementar políticas ambientales más estrictas para proteger la biodiversidad y garantizar un futuro sostenible."</em></p>
+            </div>
+
+            <div class="question">
+                <h3>Pregunta 8: Estrategias de mejora aplicada</h3>
+                <p>Un estudiante te pide ayuda porque sus ensayos académicos reciben comentarios sobre "falta de fluidez" y "ideas desconectadas". Diseña un plan de mejora con al menos OCHO estrategias específicas: cuatro para mejorar la coherencia y cuatro para mejorar la cohesión. Cada estrategia debe incluir un ejemplo práctico de aplicación.</p>
+            </div>
+
+            <div class="question">
+                <h3>Pregunta 9: Redacción aplicada</h3>
+                <p>Redacta un texto de 150-180 palabras sobre "El impacto de las redes sociales en la comunicación moderna" que demuestre excelente coherencia y cohesión. Después, crea una lista identificando específicamente qué elementos utilizaste para lograr cada propiedad textual (mínimo 5 elementos de coherencia y 5 de cohesión).</p>
+            </div>
+
+            <div class="question">
+                <h3>Pregunta 10: Caso profesional</h3>
+                <p>Imagina que trabajas en el departamento de comunicaciones de una empresa y debes escribir un informe ejecutivo. Explica por qué la coherencia y cohesión son críticas en este contexto profesional. Proporciona tres consecuencias específicas que podría tener un informe mal estructurado y tres beneficios concretos de un informe coherente y cohesivo. Incluye un ejemplo breve de cómo iniciarías dicho informe demostrando estas propiedades.</p>
+            </div>
+
+            <div class="question">
+                <h3>Pregunta 11: Análisis de referencias</h3>
+                <p>En el siguiente texto, identifica todas las referencias anafóricas y catafóricas. Explica a qué elemento se refiere cada una y evalúa si son claras o si podrían causar ambigüedad:</p>
+                <p><em>"María Rodríguez es una científica reconocida internacionalmente. Ella ha dedicado los últimos quince años de su carrera a investigar esto: las aplicaciones médicas de la nanotecnología. Sus descubrimientos han revolucionado el tratamiento de enfermedades cardiovasculares. La doctora Rodríguez y su equipo desarrollaron nanopartículas que pueden dirigirse específicamente a células dañadas. Este avance podría salvar millones de vidas en las próximas décadas."</em></p>
+            </div>
+
+            <div class="question">
+                <h3>Pregunta 12: Integración y síntesis</h3>
+                <p>Reflexiona sobre la relación entre coherencia, cohesión y efectividad comunicativa. ¿Es posible tener un texto efectivo que sea fuerte en una propiedad pero débil en la otra? Justifica tu respuesta con argumentos teóricos y proporciona dos ejemplos: uno de un texto coherente pero poco cohesivo, y otro de un texto cohesivo pero poco coherente. Explica cuál sería más problemático para la comunicación y por qué.</p>
+            </div>
+
+            <div class="text-center" style="margin-top: 40px; padding: 20px; background: linear-gradient(135deg, #667eea20, #764ba220); border-radius: 15px;">
+                <h3 style="color: #2c3e50; margin-bottom: 15px;">🎓 ¡Felicitaciones!</h3>
+                <p style="font-size: 1.1em; line-height: 1.6;">Has completado una revisión exhaustiva sobre coherencia y cohesión textual. Estas habilidades son fundamentales para el éxito académico y profesional. Recuerda que la práctica constante es clave para dominar estos conceptos.</p>
+                <p style="font-style: italic; color: #7f8c8d; margin-top: 15px;">"La claridad es cortesía del filósofo" - José Ortega y Gasset</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
